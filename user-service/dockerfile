@@ -1,0 +1,11 @@
+FROM nginx:alpine
+
+# Remove configuração padrão
+RUN rm -rf /usr/share/nginx/html/*
+
+# Cria uma página simples identificando o serviço
+RUN echo "<h1>User Service Running</h1>" > /usr/share/nginx/html/index.html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
